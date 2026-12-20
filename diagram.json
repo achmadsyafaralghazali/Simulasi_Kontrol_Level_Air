@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "author": "Achmad Syafar Al Ghazali",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 20,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": -90,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pumpLed",
+      "top": 100,
+      "left": 300,
+      "attrs": {
+        "color": "green",
+        "label": "POMPA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 150,
+      "left": 260,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:9",
+      "ultrasonic:TRIG",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "uno:10",
+      "ultrasonic:ECHO",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "uno:5V",
+      "ultrasonic:VCC",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "uno:GND.1",
+      "ultrasonic:GND",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "uno:7",
+      "r1:1",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r1:2",
+      "pumpLed:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pumpLed:C",
+      "uno:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ]
+  ]
+}
