@@ -160,4 +160,204 @@
     }
 
     th, td {
-      text-align:
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .gallery-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: var(--bg);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .gallery-item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .card {
+        padding: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Simulasi Sistem Kontrol Level Air Otomatis</h1>
+    <p>Pengendalian level air pada tangki menggunakan sensor ultrasonik HC-SR04 dan logika histeresis berbasis Arduino Uno pada platform Wokwi.</p>
+    <div class="meta">
+      <span class="badge">Nama: Achmad Syafar Al Ghazali</span>
+      <span class="badge">NIM: 03320250049</span>
+      <span class="badge">Platform: Wokwi & Arduino Uno</span>
+    </div>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Buka Simulator Wokwi</a>
+      <a class="btn btn-outline" href="https://github.com/achmadsyafaralghazali/Simulasi_Kontrol_Level_Air" target="_blank" rel="noopener">Lihat Repository GitHub</a>
+      <a class="btn btn-outline" href="laporan_proyek.docx">Unduh Laporan (.docx)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Deskripsi Proyek</h2>
+      <p>
+        Proyek ini mensimulasikan sistem pengendalian level air otomatis pada tangki dengan asumsi tinggi tangki <strong>30 cm</strong>.
+        Sensor ultrasonik <strong>HC-SR04</strong> mengukur jarak dari bagian atas tangki ke permukaan air.
+        Arduino Uno kemudian mengonversi jarak tersebut menjadi persentase ketinggian air dan mengendalikan
+        <strong>LED hijau</strong> sebagai indikator kerja pompa.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Logika Kontrol (Histeresis)</h2>
+      <div class="grid-2">
+        <div class="logic-box on">
+          <strong>Level ≤ 20% (~24 cm)</strong><br />
+          Pompa <strong>ON</strong> (LED hijau menyala).
+        </div>
+        <div class="logic-box off">
+          <strong>Level ≥ 80% (~5 cm)</strong><br />
+          Pompa <strong>OFF</strong> (LED hijau mati).
+        </div>
+        <div class="logic-box">
+          <strong>Level > 20% dan < 80% (~15 cm)</strong><br />
+          Status pompa sebelumnya dipertahankan (histeresis).
+        </div>
+        <div class="logic-box safe">
+          <strong>Sensor Gagal Dibaca</strong><br />
+          Pompa dimatikan (kondisi aman / <em>fail-safe</em>).
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Susunan Pin (Wiring)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Komponen</th>
+            <th>Pin Komponen</th>
+            <th>Arduino Uno</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HC-SR04</td>
+            <td>TRIG</td>
+            <td>D9</td>
+          </tr>
+          <tr>
+            <td>HC-SR04</td>
+            <td>ECHO</td>
+            <td>D10</td>
+          </tr>
+          <tr>
+            <td>HC-SR04</td>
+            <td>VCC</td>
+            <td>5V</td>
+          </tr>
+          <tr>
+            <td>HC-SR04</td>
+            <td>GND</td>
+            <td>GND</td>
+          </tr>
+          <tr>
+            <td>LED Indikator Pompa</td>
+            <td>Anoda (melalui resistor 220 Ω)</td>
+            <td>D7</td>
+          </tr>
+          <tr>
+            <td>LED Indikator Pompa</td>
+            <td>Katoda</td>
+            <td>GND</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Cara Menjalankan Simulasi</h2>
+      <ol>
+        <li>Buka proyek baru Arduino Uno di Wokwi melalui tombol di atas.</li>
+        <li>Salin isi file <code>sketch.ino</code> dari repository ke editor Wokwi.</li>
+        <li>Salin isi file <code>diagram.json</code> ke tab diagram di Wokwi (atau rangkai sesuai tabel pin di atas).</li>
+        <li>Klik <strong>Start Simulation</strong> dan buka <strong>Serial Monitor</strong>.</li>
+        <li>Klik sensor HC-SR04 untuk mengubah jarak: uji di sekitar <strong>24 cm</strong> (level rendah / pompa ON), <strong>15 cm</strong> (level menengah / histeresis), dan <strong>5 cm</strong> (level tinggi / pompa OFF).</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Dokumentasi Pengujian</h2>
+      <p>Setelah Anda mengunggah tangkapan layar ke folder <code>dokumentasi/</code>, sesuaikan nama file gambar di kode <code>index.html</code> jika berbeda.</p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="dokumentasi/level_rendah.png" alt="Pengujian Level Rendah (Pompa ON)" onerror="this.style.display='none'" />
+          <strong>Level Rendah (~24 cm)</strong> — Pompa ON
+        </div>
+        <div class="gallery-item">
+          <img src="dokumentasi/level_menengah.png" alt="Pengujian Level Menengah (Histeresis)" onerror="this.style.display='none'" />
+          <strong>Level Menengah (~15 cm)</strong> — Histeresis
+        </div>
+        <div class="gallery-item">
+          <img src="dokumentasi/level_tinggi.png" alt="Pengujian Level Tinggi (Pompa OFF)" onerror="this.style.display='none'" />
+          <strong>Level Tinggi (~5 cm)</strong> — Pompa OFF
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Catatan Batasan</h2>
+      <div class="note">
+        LED digunakan sebagai indikator simulasi pompa, bukan untuk menggerakkan pompa air nyata. Untuk implementasi fisik diperlukan driver/relay yang sesuai, catu daya terpisah, proteksi listrik, serta pengujian keselamatan. Tinggi tangki 30 cm merupakan asumsi simulasi dan perlu dikalibrasi untuk tangki sebenarnya.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Achmad Syafar Al Ghazali — Simulasi Sistem Kontrol Level Air Otomatis
+  </footer>
+
+</body>
+</html>
